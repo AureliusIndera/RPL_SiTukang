@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiTukang - Sistem Absensi & Penggajian</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Plus Jakarta Sans',sans-serif;background:#F5F6FA;color:#1C1C1E;display:flex}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN SCREEN ===== -->
+<div id="login-screen" class="screen active">
+  <div class="login-container">
+    <div class="login-logo">
+      <div class="login-logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7v10l10 5 10-5V7L12 2zm0 2.18L20 8.5v7L12 19.82 4 15.5v-7L12 4.18zM12 8a2 2 0 100 4 2 2 0 000-4zm0 6c-2.67 0-8 1.34-8 4v1h16v-1c0-2.66-5.33-4-8-4z"/></svg>
+      </div>
+      <div>
+        <div class="login-logo-title">SiTukang</div>
+        <div class="login-logo-sub">Sistem Pengelolaan Absensi & Penggajian Tukang</div>
+      </div>
+    </div>
+    <div class="login-heading">Selamat Datang </div>
+    <div class="login-sub">Silakan masuk untuk melanjutkan ke sistem</div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="login-email" placeholder="nama@email.com" value="admin@situkang.com">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="login-pass" placeholder="••••••••" value="password123">
+    </div>
+    <button class="btn-login" id="login-btn" onclick="handleLogin()">
+      <span class="btn-text">Login</span>
+      <span class="btn-loader" style="display:none">
+        <i></i><i></i><i></i>
+      </span>
+    </button>
+    <div id="login-error" style="display:none;background:#FEE2E2;color:#DC2626;padding:12px 14px;border-radius:9px;font-size:13px;margin-top:16px;border:1px solid rgba(220,38,38,0.2)"></div>
+  </div>
+</div>
+
+<script>
+function handleLogin() {
+  const email = document.getElementById('login-email').value;
+  const pass = document.getElementById('login-pass').value;
+  const errorDiv = document.getElementById('login-error');
+  const loginBtn = document.getElementById('login-btn');
+  const btnText = loginBtn.querySelector('.btn-text');
+  const btnLoader = loginBtn.querySelector('.btn-loader');
+  
+  // Reset error
+  errorDiv.textContent = '';
+  errorDiv.classList.remove('show');
+  
+  // Validasi
+  if (!email || !pass) {
+    errorDiv.textContent = '❌ Email dan password harus diisi';
+    errorDiv.classList.add('show');
+    return;
+  }
+  
+  // Show loading
+  loginBtn.disabled = true;
+  btnText.style.display = 'none';
+  btnLoader.style.display = 'flex';
+  
+  // Simulasi login
+  setTimeout(() => {
+    if (email && pass) {
+      errorDiv.textContent = '';
+      errorDiv.classList.remove('show');
+      alert('Login berhasil! (Demo)\nEmail: ' + email);
+      // Reset form dan state
+      document.getElementById('login-email').value = 'admin@situkang.com';
+      document.getElementById('login-pass').value = 'password123';
+    } else {
+      errorDiv.textContent = '❌ Email atau password salah';
+      errorDiv.classList.add('show');
+    }
+    loginBtn.disabled = false;
+    btnText.style.display = 'inline-block';
+    btnLoader.style.display = 'none';
+  }, 1500);
+}
+
+// Allow Enter key to login
+document.addEventListener('DOMContentLoaded', function() {
+  const passInput = document.getElementById('login-pass');
+  passInput.addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+      handleLogin();
+    }
+  });
+});
+</script>
+</body>
+</html>
